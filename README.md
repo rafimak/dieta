@@ -2,8 +2,8 @@
 
 Planer posiłków z listą zakupów, do zainstalowania na iPhonie.
 
-- **Plan**: na każdy dzień wybierasz dania do 4 posiłków i ustawiasz liczbę porcji.
-- **Zakupy**: składniki z wybranych dni sumują się w jedną listę, pogrupowaną według działów sklepu. Produkty odhaczasz w sklepie, a listę możesz wysłać SMS-em lub w WhatsAppie.
+- **Plan**: na każdy dzień wybierasz dania do 4 posiłków i ustawiasz liczbę porcji (co 0,5, np. 2,5).
+- **Zakupy**: składniki z wybranych dni sumują się w jedną listę, pogrupowaną według działów sklepu. Możesz też dopisać własne produkty (np. kawę, chemię). Produkty odhaczasz w sklepie, a listę możesz wysłać SMS-em lub w WhatsAppie.
 - **Przepisy**: wyszukiwanie po nazwie dania lub składniku, z gramaturami przeliczonymi na wybraną liczbę porcji.
 
 Repozytorium zawiera **tylko kod aplikacji, bez przepisów**. Przepisy wczytujesz z prywatnego pliku `baza_przepisow.json` na każdym telefonie (wystarczy raz). Plik zostaje w pamięci telefonu, a aplikacja działa bez internetu.
