@@ -1,0 +1,3 @@
+baza_przepisow.json
+*.json
+!manifest.webmanifest
