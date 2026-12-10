@@ -53,7 +53,7 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) calc(80px + env(saf
 .sl{font-size:13px;font-weight:600;line-height:1.25}.sl small{display:block;font-weight:400}
 .dish{background:none;border:0;padding:4px 0;text-align:left;font-weight:600;line-height:1.3;display:flex;gap:12px;align-items:center}
 .th{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--chip);display:block}
-.hero{display:block;width:100%;aspect-ratio:16/9;max-height:240px;object-fit:cover;border-radius:14px;background:var(--chip);margin-bottom:14px}
+.hero{flex:none;width:96px;height:96px;border-radius:16px;object-fit:cover;background:var(--chip);display:block}
 .dish small{display:block;font-weight:400}.dish.empty{color:var(--tom)}
 .ctr{display:flex;align-items:center;gap:6px}
 .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
@@ -137,7 +137,7 @@ const fmt=s=>DN[parse(s).getDay()]+', '+dm(s);
 const g=w=>w>=1000?(Math.round(w/10)/100).toString().replace('.',',')+' kg':(w<10?Math.round(w*10)/10:w<50?Math.round(w):Math.ceil(w/5)*5).toString().replace('.',',')+' g';
 const fp=p=>String(p).replace('.',',');
 const stepP=(p,n)=>Math.min(12,Math.max(.5,Math.round((p+n*.5)*2)/2));
-const th=(r,c='th')=>r.rid?`<img class="${c}" loading="lazy" alt="" src="https://centrumrespo.pl/api/?type=image&amp;id=${+r.rid}" onerror="this.removeAttribute('src')">`:`<span class="${c}"></span>`;
+const th=(r,c='th')=>typeof r.img==='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(r.img)?`<img class="${c}" loading="lazy" alt="" src="${r.img}">`:`<span class="${c}"></span>`;
 const half=v=>(Math.ceil(v*2)/2).toString().replace('.',',');
 const $=id=>document.getElementById(id);
 
@@ -201,7 +201,7 @@ function render(){if(!ALL.length)return;({plan:renderPlan,shop:renderShop,rec:re
 
 let rs={id:0,p:1};
 function sheetRec(){const r=R[rs.id],f=rs.k?rs.k:rs.p/(r.portions||1);
- $('sheet').innerHTML=`${th(r,'hero')}<div class="sh"><h2>${esc(r.name)}</h2><button class="ico" data-a="close" aria-label="Zamknij">✕</button></div>
+ $('sheet').innerHTML=`<div class="sh">${th(r,'hero')}<h2>${esc(r.name)}</h2><button class="ico" data-a="close" aria-label="Zamknij">✕</button></div>
  <div class="mac"><span>${r.nut.kcal} kcal / porcja</span><span>B ${r.nut.protein} g</span><span>T ${r.nut.fat} g</span><span>W ${r.nut.carbo} g</span><span>${r.prep} + ${r.cook} min</span></div>
  ${rs.k?`<p><small>Ilości przeliczone na ${g(rs.k*btot(r))} ciasta — tyle, ile potrzeba do: ${esc(rs.from)}.</small> <button class="btn" data-a="rec" data-id="${r.id}" data-p="${r.portions}">Cały przepis</button></p>`:''}<div class="bar"${rs.k?' style="display:none"':''}><span>Składniki na</span><span class="step"><button data-a="rp" data-n="-1" aria-label="Mniej porcji">−</button><span>${fp(rs.p)} porc.</span><button data-a="rp" data-n="1" aria-label="Więcej porcji">+</button></span>${r.portions>1?`<small>przepis ${r.meal===9999?'bazowy ':''}na ${r.portions} porcje</small>`:''}</div>
  <ul class="ings">${r.ings.map(i=>i.grp?`<li class="g">${esc(i.grp)}</li>`:`<li><span>${esc(i.n)}${i.opt?' <small>(opcjonalnie)</small>':''}${BASE[norm(i.n)]?` <button class="btn" style="min-height:32px;padding:0 10px;font-size:13px" data-a="base" data-id="${BASE[norm(i.n)].id}" data-k="${i.w*f/btot(BASE[norm(i.n)])}" data-from="${esc(r.name)}">przepis na ciasto ›</button>`:''}</span><span class="q">${g(i.w*f)}${MEAS[i.m]&&i.v?` <small>· ${half(i.v*f)} ${MEAS[i.m]}</small>`:''}</span>${i.sub&&i.sub.length?`<span class="sb">zamiennie: ${i.sub.map(s=>esc(s.n)+' '+g(s.w*f)).join(' · ')}</span>`:''}</li>`).join('')}</ul>
